@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockTrader – CodeAlpha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     AUTH SCREEN
+════════════════════════════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-card">
+
+    <div class="logo">
+      <div class="logo-icon">📈</div>
+      <span class="logo-text">StockTrader</span>
+    </div>
+
+    <!-- Tab toggle -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">Sign In</button>
+      <button class="auth-tab"        data-tab="register">Create Account</button>
+    </div>
+
+    <!-- Error banner -->
+    <div id="auth-error" class="error-msg hidden"></div>
+
+    <!-- Login form -->
+    <div id="login-form">
+      <div class="form-group">
+        <label for="login-username">Username</label>
+        <input id="login-username" type="text" placeholder="your_username" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button id="btn-login" class="btn btn-primary btn-full">Sign In</button>
+
+      <p class="muted small" style="text-align:center;margin-top:18px;line-height:1.6">
+        Demo: register any username &amp; password.<br>
+        Every new account starts with <strong style="color:var(--green)">$100,000</strong> in virtual cash.
+      </p>
+    </div>
+
+    <!-- Register form -->
+    <div id="register-form" class="hidden">
+      <div class="form-group">
+        <label for="reg-fullname">Full Name</label>
+        <input id="reg-fullname" type="text" placeholder="Jane Doe (optional)" />
+      </div>
+      <div class="form-group">
+        <label for="reg-username">Username</label>
+        <input id="reg-username" type="text" placeholder="choose_a_username" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <input id="reg-password" type="password" placeholder="at least 4 characters" autocomplete="new-password" />
+      </div>
+      <button id="btn-register" class="btn btn-primary btn-full">Create Account &amp; Start Trading</button>
+    </div>
+
+  </div>
+</div><!-- /auth-screen -->
+
+
+<!-- ════════════════════════════════════════════════════════════
+     APP SCREEN
+════════════════════════════════════════════════════════════ -->
+<div id="app-screen" class="hidden">
+
+  <!-- ── Top Nav ── -->
+  <nav class="topnav">
+    <div class="logo">
+      <div class="logo-icon">📈</div>
+      <span>StockTrader</span>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab" data-page="market">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M0 11l4-4 3 3 4-5 5 5v1H0v-1z"/></svg>
+        Market
+      </button>
+      <button class="nav-tab" data-page="portfolio">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h12v1H2zm0 3h9v1H2zm0 3h12v1H2zm0 3h7v1H2z"/></svg>
+        Portfolio
+      </button>
+      <button class="nav-tab" data-page="history">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1 2h14v2H1zm0 4h14v2H1zm0 4h14v2H1z"/></svg>
+        Performance
+      </button>
+      <button class="nav-tab" data-page="transactions">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 0l3 3H4v6H2V3H0zm10 16l-3-3h2V7h2v6h2z"/></svg>
+        Transactions
+      </button>
+    </div>
+
+    <div class="user-info">
+      <div class="cash-badge">
+        💵 <span class="cash-val" id="nav-cash">$0.00</span>
+      </div>
+      <span class="muted small" id="nav-user-name" style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+      <button id="btn-logout" class="btn btn-ghost btn-sm">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- ══ PAGE: Market ══════════════════════════════════════════ -->
+  <div id="page-market" class="page">
+    <div class="market-header">
+      <h2 class="page-title" style="margin:0">Live Market</h2>
+      <span class="muted small" style="display:flex;align-items:center;gap:6px">
+        <span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span>
+        Prices update every 3 seconds
+      </span>
+    </div>
+
+    <div class="ticker-strip">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol / Company</th>
+            <th>Price</th>
+            <th>Change ($)</th>
+            <th>Change (%)</th>
+            <th class="hide-mobile">Open</th>
+            <th class="hide-mobile">Trend</th>
+            <th>Trade</th>
+          </tr>
+        </thead>
+        <tbody id="market-tbody">
+          <tr><td colspan="7" class="muted" style="text-align:center;padding:32px">Loading market data…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: Portfolio ═══════════════════════════════════════ -->
+  <div id="page-portfolio" class="page">
+    <h2 class="page-title">My Portfolio</h2>
+
+    <!-- Summary stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Total Account Value</div>
+        <div class="value" id="stat-total-value">—</div>
+        <div class="sub">cash + market value</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Available Cash</div>
+        <div class="value green" id="stat-cash">—</div>
+        <div class="sub">ready to deploy</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Holdings Value</div>
+        <div class="value" id="stat-holdings-val">—</div>
+        <div class="sub">at current prices</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Unrealized P&amp;L</div>
+        <div class="value" id="stat-pnl">—</div>
+        <div class="sub" id="stat-pnl-pct"></div>
+      </div>
+    </div>
+
+    <!-- Holdings table -->
+    <div class="holdings-panel">
+      <div class="panel-header">
+        <span>📊 Current Holdings</span>
+        <button class="btn btn-ghost btn-sm" onclick="loadPortfolio()">↻ Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th class="hide-mobile">Company</th>
+            <th>Shares</th>
+            <th>Avg Cost</th>
+            <th>Current</th>
+            <th>Mkt Value</th>
+            <th>P&amp;L</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="holdings-tbody">
+          <tr><td colspan="8" class="muted" style="text-align:center;padding:32px">Loading portfolio…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: Performance History ═════════════════════════════ -->
+  <div id="page-history" class="page">
+    <h2 class="page-title">Portfolio Performance</h2>
+
+    <div class="chart-panel">
+      <div class="panel-header">
+        <span>📈 Total Account Value Over Time</span>
+        <button class="btn btn-ghost btn-sm" onclick="loadHistory()">↻ Refresh</button>
+      </div>
+      <div class="chart-container">
+        <div id="chart-empty" class="chart-empty hidden">
+          No history yet — execute a few trades and check back in ~30 seconds.
+        </div>
+        <canvas id="perf-chart" height="240"></canvas>
+      </div>
+    </div>
+
+    <div class="holdings-panel">
+      <div class="panel-header">How performance tracking works</div>
+      <div style="padding:20px 24px;color:var(--text-muted);font-size:.88rem;line-height:1.7">
+        <p>Every 30 seconds the server records a snapshot of your total account value
+        (cash + market value of all your holdings at that moment). This chart plots
+        those snapshots so you can see how your trading decisions have performed over
+        time. Trade more to see the line move!</p>
+        <br>
+        <p><strong style="color:var(--text)">Tip:</strong> A snapshot is also recorded
+        immediately whenever you execute a buy or sell order, so you'll always see the
+        instant effect of each trade on your net worth.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: Transactions ════════════════════════════════════ -->
+  <div id="page-transactions" class="page">
+    <div class="market-header">
+      <h2 class="page-title" style="margin:0">Transaction History</h2>
+      <button class="btn btn-ghost btn-sm" onclick="loadTransactions()">↻ Refresh</button>
+    </div>
+
+    <div class="tx-panel">
+      <table>
+        <thead>
+          <tr>
+            <th class="hide-mobile">ID</th>
+            <th>Type</th>
+            <th>Symbol</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="tx-tbody">
+          <tr><td colspan="7" class="muted" style="text-align:center;padding:32px">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /app-screen -->
+
+
+<!-- ════════════════════════════════════════════════════════════
+     TRADE MODAL
+════════════════════════════════════════════════════════════ -->
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal" role="dialog" aria-modal="true">
+
+    <div class="modal-header">
+      <div>
+        <h3 id="modal-stock-symbol">—</h3>
+        <div class="muted small" id="modal-stock-name"></div>
+      </div>
+      <button id="modal-close" class="close-btn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Buy / Sell toggle -->
+      <div class="trade-type-toggle">
+        <button class="trade-type-btn buy active" data-type="BUY">📈 Buy</button>
+        <button class="trade-type-btn sell"       data-type="SELL">📉 Sell</button>
+      </div>
+
+      <!-- Error -->
+      <div id="trade-error" class="error-msg hidden"></div>
+
+      <!-- Info cells -->
+      <div class="trade-info-grid">
+        <div class="trade-info-cell">
+          <div class="label">Current Price</div>
+          <div class="value" id="trade-price">—</div>
+        </div>
+        <div class="trade-info-cell">
+          <div class="label">Your Cash</div>
+          <div class="value" id="trade-cash">—</div>
+        </div>
+      </div>
+
+      <!-- Quantity input -->
+      <div class="form-group">
+        <label for="trade-qty">Number of Shares</label>
+        <input id="trade-qty" type="number" min="1" step="1" value="1" placeholder="1" />
+      </div>
+
+      <!-- Estimated total -->
+      <div class="trade-info-cell" style="margin-top:4px">
+        <div class="label">Estimated Total</div>
+        <div class="value" id="trade-total">—</div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeTradeModal()">Cancel</button>
+      <button id="btn-confirm-trade" class="btn btn-success btn-full" style="flex:1">✓ Buy Shares</button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     TOAST CONTAINER
+════════════════════════════════════════════════════════════ -->
+<div id="toast-container"></div>
+
+<!-- Pulse animation for live indicator -->
+<style>
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:.5; transform:scale(1.4); }
+}
+</style>
+
+<script src="js/app.js"></script>
+</body>
+</html>

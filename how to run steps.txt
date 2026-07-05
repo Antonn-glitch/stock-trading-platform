@@ -1,0 +1,18 @@
+TO RUN BACKEND
+
+to check which process is running,
+
+netstat -ano | findstr :8080
+
+stop the process with PID in it,
+
+taskkill /PID <PID> /F
+
+to stop all java process
+
+taskkill /F /IM java.exe
+
+THEN JUST run.bat THEN BACKEND WILL SUCCESSFULLY RUN
+
+TO RUN FULL FRONTEND WITH BACKEND,
+just got to frontend files and click index.html it will directly open in browser with backend if backend already running
